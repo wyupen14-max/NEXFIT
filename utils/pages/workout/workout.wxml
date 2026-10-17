@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="title">训练打卡</view>
+  <view wx:if="{{plannedText}}" class="planned-note"><text class="muted small">今日计划</text><view>{{plannedText}}</view></view>
+  <view class="card">
+    <view class="section-title">选一个动作</view>
+    <scroll-view scroll-x class="categories"><text wx:for="{{parts}}" wx:key="*this" class="pill {{part === item ? 'active' : ''}}" data-value="{{item}}" bindtap="choosePart">{{item}}</text></scroll-view>
+    <input class="input search" value="{{query}}" bindinput="search" placeholder="搜索动作" />
+    <view class="action-list"><text wx:for="{{visibleActions}}" wx:key="name" class="pill {{action.name === item.name ? 'active' : ''}}" data-index="{{item.index}}" bindtap="chooseAction">{{item.name}}</text></view>
+  </view>
+  <view class="card">
+    <view class="row"><text class="section-title">{{action.name || '选择动作'}} · 训练组</text><text class="muted small">单位：kg × 次</text></view>
+    <view wx:for="{{sets}}" wx:key="index" class="set row"><text class="set-no">{{index + 1}}</text><input class="input set-input" type="digit" value="{{item.weight}}" data-index="{{index}}" data-key="weight" bindinput="editSet" placeholder="重量" /><text class="times">×</text><input class="input set-input" type="number" value="{{item.reps}}" data-index="{{index}}" data-key="reps" bindinput="editSet" placeholder="次数" /><text class="done {{item.done ? 'checked' : ''}}" data-index="{{index}}" bindtap="toggleDone">{{item.done ? '✓' : '○'}}</text></view>
+    <button class="add-set secondary" bindtap="addSet">＋ 添加一组（复制上一组）</button>
+  </view>
+  <view class="card summary row"><view><text class="muted small">总容量</text><view class="stat">{{volume}}<text> kg</text></view></view><view><text class="muted small">估算消耗</text><view class="stat">{{burn}}<text> kcal</text></view></view></view>
+  <button class="primary" bindtap="save">保存训练</button>
+  <view class="footnote">本机自动保存录入草稿；消耗按训练组数粗略估算。</view>
+</view>

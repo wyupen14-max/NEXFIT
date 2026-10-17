@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="brand">轻练 · 从今天开始</view>
+  <view class="title">先认识一下你的身体</view>
+  <view class="intro">填写基础信息，我们会估算每日能量目标。后续可随时修改。</view>
+  <view class="card">
+    <view class="field"><text class="field-label">性别</text><view><text wx:for="{{sexOptions}}" wx:key="*this" class="pill {{form.sex === item ? 'active' : ''}}" data-value="{{item}}" bindtap="chooseSex">{{item}}</text></view></view>
+    <view class="field"><text class="field-label">年龄（岁）</text><input class="input" type="number" value="{{form.age}}" data-key="age" bindinput="input" placeholder="例如 28" /></view>
+    <view class="field"><text class="field-label">身高（cm）</text><input class="input" type="digit" value="{{form.height}}" data-key="height" bindinput="input" placeholder="例如 168" /></view>
+    <view class="field"><text class="field-label">体重（kg）</text><input class="input" type="digit" value="{{form.weight}}" data-key="weight" bindinput="input" placeholder="例如 65" /></view>
+    <view class="field"><text class="field-label">体脂率（选填，%）</text><input class="input" type="digit" value="{{form.bodyFat}}" data-key="bodyFat" bindinput="input" placeholder="不知道可以留空" /></view>
+    <view class="field"><text class="field-label">当前目标</text><view><text wx:for="{{goalOptions}}" wx:key="*this" class="pill {{form.goal === item ? 'active' : ''}}" data-value="{{item}}" bindtap="chooseGoal">{{item}}</text></view></view>
+  </view>
+  <button class="primary" bindtap="submit">完成建档，开始记录</button>
+  <view class="note">能量与运动消耗均为估算值，仅供日常记录参考。</view>
+</view>
