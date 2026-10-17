@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/onboarding/onboarding",
+    "pages/home/home",
+    "pages/diet/diet",
+    "pages/workout/workout",
+    "pages/schedule/schedule",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "轻练",
+    "navigationBarBackgroundColor": "#141816",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#111513"
+  },
+  "tabBar": {
+    "color": "#858c85",
+    "selectedColor": "#c5a978",
+    "backgroundColor": "#171c19",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "今日" },
+      { "pagePath": "pages/schedule/schedule", "text": "计划" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
