@@ -1,0 +1,12 @@
+# Local WeChat DevTools settings
+project.private.config.json
+
+# Dependencies and generated output
+node_modules/
+dist/
+miniprogram_npm/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
