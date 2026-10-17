@@ -1,0 +1,4 @@
+.metrics { display: flex; justify-content: space-around; text-align: center; padding: 30rpx 14rpx; }.metric-value { color: #c5a978; font-size: 42rpx; font-weight: 700; }
+.field-row { display: flex; gap: 18rpx; }.field-row .field { flex: 1; min-width: 0; }.field-row input { width: 100%; }
+.weight-row { gap: 14rpx; }.weight-row .input { flex: 1; }.weight-button { width: 150rpx; margin: 0; }
+.line { line-height: 1.65; }.footnote { text-align: center; color: #899187; font-size: 21rpx; margin-top: 18rpx; }

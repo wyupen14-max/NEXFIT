@@ -1,0 +1,12 @@
+.search { margin: 10rpx 0 18rpx; }
+.categories { white-space: nowrap; margin-bottom: 8rpx; }
+.categories .pill { display: inline-flex; }
+.food-list { max-height: 430rpx; overflow-y: auto; }
+.food { padding: 12rpx 2rpx; border-bottom: 1rpx solid #303832; min-height: 70rpx; }
+.food:last-child { border-bottom: 0; }.food.chosen { color: #d8c49a; }.food-info { flex: 1; padding: 8rpx 0; }.food-name { font-weight: 600; margin-bottom: 7rpx; }.quick-add, .quick-minus { min-width: 60rpx; min-height: 64rpx; display: flex; align-items: center; justify-content: center; gap: 5rpx; color: #c5a978; font-size: 34rpx; }.quick-minus { color: #cf8d72; font-weight: 700; }.quick-count { font-size: 21rpx; font-weight: 700; background: #303831; color: #e3d0a7; border-radius: 99rpx; padding: 2rpx 9rpx; }
+.nutrition { background: #252d28; color: #d6d9d1; padding: 18rpx 14rpx; border-radius: 14rpx; font-size: 20rpx; }.nutrition view:first-child { color: #c5a978; font-weight: 700; font-size: 28rpx; }
+.add-food { width: 100%; margin-top: 18rpx; }.cart-card { border: 1rpx solid #3b493f; }.cart-total { color: #d2b67e; font-weight: 700; }.cart-row { padding: 16rpx 0; border-top: 1rpx solid #303832; }.remove { color: #cf8d72; font-size: 23rpx; }
+.custom { border-top: 1rpx solid #303832; padding-top: 20rpx; margin-top: 22rpx; }
+.custom-trigger { color: #d2b67e; padding: 22rpx 2rpx 6rpx; border-top: 1rpx solid #303832; margin-top: 8rpx; font-weight: 600; }.custom-trigger .muted { margin-left: 8rpx; font-weight: 400; }
+.custom-box { background: #222a25; border: 1rpx solid #354038; border-radius: 16rpx; padding: 18rpx; margin-top: 14rpx; }.custom-hint { line-height: 1.5; }.custom-box .field-row { display: flex; gap: 12rpx; }.custom-box .field-row .field { flex: 1; min-width: 0; }.custom-save { margin-top: 10rpx; }.empty-search { padding: 24rpx 4rpx; }
+.footnote { text-align: center; color: #899187; font-size: 21rpx; margin-top: 22rpx; }

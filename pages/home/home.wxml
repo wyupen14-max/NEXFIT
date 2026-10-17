@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="row hello"><view><view class="muted small">{{todayLabel}}</view><view class="title">NEXFIT</view></view><view class="avatar">轻</view></view>
+  <view class="card energy-card">
+    <view class="row"><text class="muted">今日能量平衡</text><text class="badge">{{balanceType}}</text></view>
+    <view class="remaining {{balance < 0 ? 'negative' : 'positive'}}">{{balance > 0 ? '+' : ''}}{{balance}}<text> kcal</text></view>
+    <view class="formula">摄入 {{intake}} − 基础代谢 {{bmr}} − 训练 {{burn}}</view>
+    <view class="balance-parts row"><view>食物摄入<text>+{{intake}}</text></view><view>基础代谢<text>−{{bmr}}</text></view><view>训练消耗<text>−{{burn}}</text></view></view>
+    <view class="balance-hint">负数表示摄入低于基础代谢与训练消耗估算；未包含日常活动消耗。</view>
+    <view class="macro row"><view><text class="macro-dot carb"></text>碳水 {{macros.c}}g</view><view><text class="macro-dot protein"></text>蛋白 {{macros.p}}g</view><view><text class="macro-dot fat"></text>脂肪 {{macros.f}}g</view></view>
+  </view>
+  <view class="quick row"><button class="primary" bindtap="goDiet">＋ 记录饮食</button><button class="secondary" bindtap="goWorkout">＋ 记录训练</button></view>
+  <view class="row section-head"><text class="section-title">今天的记录</text><text class="muted small">{{mealCount}} 餐 · {{workoutCount}} 次训练</text></view>
+  <view wx:if="{{!timeline.length}}" class="card empty">还没有记录。完成第一条打卡，能量天平就会开始变化。</view>
+  <view wx:for="{{timeline}}" wx:key="id" class="card item"><view class="row"><text class="item-title">{{item.title}}</text><text class="item-kcal {{item.type}}">{{item.value}}</text></view><view class="muted small item-sub">{{item.subtitle}}</view></view>
+  <view class="footnote">估算数据仅供日常记录参考</view>
+</view>

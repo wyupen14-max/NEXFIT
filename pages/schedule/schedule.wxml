@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="title">一周训练安排</view>
+  <view class="week card"><view wx:for="{{days}}" wx:key="key" class="day"><text class="day-name">{{item.name}}</text><view class="day-dot {{item.done ? 'done' : ''}}">{{item.done ? '✓' : item.mark}}</view><text class="day-plan">{{item.plan}}</text></view></view>
+  <view class="card">
+    <view class="row"><view class="section-title">{{todayName}} · {{todayPlan || '休息 / 自由安排'}}</view><text class="muted small">{{todayDone ? '已打卡' : ''}}</text></view>
+    <view wx:if="{{todayPlan}}" class="plan-detail"><view class="muted">建议动作</view><view class="suggestion">{{suggestion}}</view><button class="primary" bindtap="startPlan">按计划去训练</button></view>
+    <view wx:else class="muted rest">今天没有安排训练。休息也是计划的一部分。</view>
+  </view>
+  <view class="row template-head"><text class="section-title">选择一个周计划</text><text class="muted small">点击即可套用</text></view>
+  <view wx:for="{{templates}}" wx:key="name" class="card template {{planName === item.name ? 'selected' : ''}}" data-index="{{index}}" bindtap="applyTemplate"><view class="row"><text class="template-name">{{item.name}}</text><text class="pill">{{item.days}} 天 / 周</text></view><view class="muted small desc">{{item.description}}</view></view>
+  <view class="card custom-card">
+    <view class="row custom-title"><view><view class="section-title">自定义训练安排</view><view class="muted small">自己选训练频率，再填写每天训练内容</view></view><button class="secondary edit-button" bindtap="toggleCustomEditor">{{customEditing ? '收起' : '编辑'}}</button></view>
+    <view wx:if="{{customEditing}}" class="custom-editor">
+      <view class="frequency">已选择 <text>{{frequency}}</text> 天 / 周</view>
+      <view wx:for="{{weekEditor}}" wx:key="index" class="editor-day">
+        <view class="row day-toggle" data-index="{{item.index}}" bindtap="toggleWeek"><view class="check {{item.active ? 'active' : ''}}">{{item.active ? '✓' : ''}}</view><text>{{item.name}}</text><text class="muted small">{{item.active ? '训练' : '休息'}}</text></view>
+        <input wx:if="{{item.active}}" class="input day-input" value="{{item.content}}" data-index="{{item.index}}" bindinput="editWeekContent" placeholder="填写当天计划，如：杠铃卧推、哑铃飞鸟" />
+      </view>
+      <button class="primary save-plan" bindtap="saveCustomPlan">保存自定义计划</button>
+    </view>
+  </view>
+  <view class="footnote">模板只做每周安排，不是专业训练处方；可随时换模板。</view>
+</view>
