@@ -1,3 +1,0 @@
-.brand { color: #c5a978; font-weight: 700; letter-spacing: 2rpx; margin-top: 50rpx; }
-.intro { color: #a5aca4; line-height: 1.6; margin: -8rpx 0 26rpx; }
-.note { color: #899189; text-align: center; font-size: 22rpx; margin-top: 22rpx; }
