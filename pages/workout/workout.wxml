@@ -13,6 +13,6 @@
     <button class="add-set secondary" bindtap="addSet">＋ 添加一组（复制上一组）</button>
   </view>
   <view class="card summary row"><view><text class="muted small">总容量</text><view class="stat">{{volume}}<text> kg</text></view></view><view><text class="muted small">估算消耗</text><view class="stat">{{burn}}<text> kcal</text></view></view></view>
-  <button class="primary" bindtap="save">保存训练</button>
+  <button class="primary" disabled="{{saving}}" bindtap="save">保存训练</button>
   <view class="footnote">本机自动保存录入草稿；消耗按训练组数粗略估算。</view>
 </view>

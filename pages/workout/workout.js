@@ -3,7 +3,7 @@ const { getState, getReadyState, updateState, todayKey } = require('../../utils/
 const { workoutKcal } = require('../../utils/energy');
 const DRAFT = 'fit_mvp_workout_draft';
 Page({
-  data: { parts: ['全部', '胸', '背', '腿', '肩', '臂', '核心', '有氧'], part: '全部', query: '', action: {}, visibleActions: [], sets: [], volume: 0, burn: 0 },
+  data: { parts: ['全部', '胸', '背', '腿', '肩', '臂', '核心', '有氧'], part: '全部', query: '', action: {}, visibleActions: [], sets: [], volume: 0, burn: 0, saving: false },
   async onLoad(options) {
     await getReadyState();
     this.filter();
@@ -28,7 +28,7 @@ Page({
   selectAction(item) {
     const s = getState();
     const previous = [...(s.workouts || [])].reverse().find(w => w.title === item.name);
-    const sets = previous ? previous.rows.map(x => ({ ...x, done: true })) : Array.from({ length: 3 }, () => ({ weight: '', reps: '10', done: false }));
+    const sets = previous ? previous.rows.map(x => ({ ...x, done: false })) : Array.from({ length: 3 }, () => ({ weight: '', reps: '10', done: false }));
     this.setData({ action: item, sets }, () => { this.calculate(); this.persistDraft(); });
   },
   editSet(e) {
@@ -46,8 +46,10 @@ Page({
   },
   persistDraft() { if (this.data.action.name) wx.setStorageSync(DRAFT, { action: this.data.action, sets: this.data.sets, part: this.data.part, query: this.data.query }); },
   save() {
+    if (this.data.saving) return;
     const rows = this.data.sets.filter(x => x.done && Number(x.reps) > 0);
     if (!this.data.action.name || !rows.length) return wx.showToast({ title: '至少完成一组训练', icon: 'none' });
+    this.setData({ saving: true });
     const s = getState();
     const row = { id: `${Date.now()}`, date: todayKey(), title: this.data.action.name, sets: rows.length, rows, volume: Math.round(rows.reduce((n, x) => n + Number(x.weight || 0) * Number(x.reps || 0), 0)), kcal: workoutKcal(Number(s.profile && s.profile.weight) || 65, rows.length) };
     updateState(state => { state.workouts = [...(state.workouts || []), row]; });

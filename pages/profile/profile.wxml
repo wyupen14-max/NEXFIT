@@ -14,5 +14,5 @@
     <view class="row weight-row"><input class="input" type="digit" value="{{weightInput}}" bindinput="inputWeight" placeholder="输入今天的体重 kg" /><button class="primary weight-button" bindtap="saveWeight">记录</button></view>
   </view>
   <view class="card"><view class="section-title">计算方式</view><view class="muted small line">基础代谢按 Mifflin–St Jeor 估算；填写体脂率时按 Katch–McArdle 估算。维持消耗暂按 BMR × 1.4，目标摄入在此基础上调整。</view></view>
-  <view class="footnote">所有数据只保存在当前设备，清除小程序缓存会删除记录。</view>
+  <view class="footnote">已开启云开发时数据会同步到你的私有云空间；离线期间暂存在本机缓存。</view>
 </view>
