@@ -17,9 +17,9 @@
    git clone https://github.com/wyupen14-max/NEXFIT.git
    ```
 2. 安装并打开**微信开发者工具**，选择“导入项目”，目录选择克隆后的 `NEXFIT` 文件夹。
-3. **替换为自己的配置**（二次开发/自建云端时必改）：
-   - 在 `project.config.json` 中将 `appid` 改为你自己的小程序 AppID（或使用测试号）。
-   - 在 `app.js` 中将 `initCloud('...')` 的参数改为你自己的微信云开发环境 ID。
+3. **配置你自己的 AppID 和云开发环境**（本地配置不会入库）：
+   - 复制根目录的 `config.example.js` 为 `config.local.js`，填入你自己的微信云开发环境 ID（`cloudEnvId`）。不填时仍可仅使用本机缓存运行。
+   - 在 `project.config.json`（或微信开发者工具“详情 -> 基本信息”）中将 `appid`（默认占位符 `touristappid`）改为你自己的小程序 AppID。
 4. 在微信云开发控制台创建以下 5 个集合，并均将权限设置为**“仅创建者可读写”**：
    - `profiles`
    - `body_metrics`

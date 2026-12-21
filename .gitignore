@@ -1,6 +1,9 @@
 # Local WeChat DevTools settings
 project.private.config.json
 
+# Local private runtime config
+config.local.js
+
 # Dependencies and generated output
 node_modules/
 dist/
